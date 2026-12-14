@@ -1,0 +1,22 @@
+name: attribio_sdk
+description: This is the Flutter SDK of Attribio™. You can read more about Attribio™ at attribio.ir.
+homepage: https://github.com/yektanet/flutter_sdk
+version: 5.8.0
+
+environment:
+  sdk: ">=2.12.0 <4.0.0"
+  flutter: ">=1.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  meta: ">=1.1.6 <2.0.0"
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.attribio.sdk.flutter
+        pluginClass: AttribioSdk
+      ios:
+        pluginClass: AttribioSdk

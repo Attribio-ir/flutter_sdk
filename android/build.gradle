@@ -1,0 +1,32 @@
+group 'com.attribio.sdk.flutter'
+version '1.0-SNAPSHOT'
+
+apply plugin: 'com.android.library'
+
+def hostAppProject = rootProject.findProject(':app')
+if (hostAppProject != null) {
+    project.evaluationDependsOn(hostAppProject.path)
+}
+
+android {
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 16
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    lint {
+        disable 'InvalidPackage'
+    }
+    namespace 'com.attribio.sdk.flutter'
+
+    buildTypes {
+        release {}
+        debug {}
+        profile {}
+    }
+}
+
+dependencies {
+    implementation 'com.attribio.sdk:attribio-android:5.7.0'
+}

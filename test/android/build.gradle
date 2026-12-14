@@ -1,0 +1,47 @@
+group 'com.attribio.test.lib'
+version '1.0-SNAPSHOT'
+
+buildscript {
+    ext {
+        agp_version = '8.2.1'
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:$agp_version")
+    }
+}
+
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.attribio.test.lib'
+    compileSdk = 34
+
+    defaultConfig {
+        minSdkVersion 16
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+    namespace 'com.attribio.examples'
+}
+
+dependencies {
+    // libs/ holds the test-library and test-options jars built from
+    // displayads/tracker/sdk/android/Attribio/tests.
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'com.google.code.gson:gson:2.8.6'
+    implementation 'org.java-websocket:Java-WebSocket:1.4.0'
+}
